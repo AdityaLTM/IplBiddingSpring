@@ -31,13 +31,13 @@ public class PlayerController {
     }
 
     @GetMapping("api/player")
-    public List`<Player>` getAllPlayers(){
+    public List<Player> getAllPlayers(){
          return pService.getAllPlayers();
     }
 
     @GetMapping("api/player/{playerId}")
     public Player getPlayerById(@PathVariable Long playerId){
-      Optional`<Player>` opt = pService.getPlayerById(playerId);
+      Optional<Player> opt = pService.getPlayerById(playerId);
       return opt.get();
     }
 

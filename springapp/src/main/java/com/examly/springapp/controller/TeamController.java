@@ -32,13 +32,13 @@ public class TeamController {
     }
 
     @GetMapping("api/team")
-    public List`<Team>` getAllTeam(){
+    public List<Team> getAllTeam(){
          return tService.getAllTeams();
     }
 
     @GetMapping("api/team/{teamId}")
     public Team getTeamById(@PathVariable Long teamId){
-      Optional`<Team>` opt = tService.getTeamById(teamId);
+      Optional<Team> opt = tService.getTeamById(teamId);
       return opt.get();
     }
 
