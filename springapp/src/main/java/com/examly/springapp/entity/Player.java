@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Player {
@@ -16,16 +18,21 @@ public class Player {
     private double biddingPrice;
     private boolean sold;
 
+    @ManyToOne
+    @JoinColumn(name = "team_id")
+    Team team;
+
     public Player() {
     }
 
-    public Player(Long id, String name, int age, String category, double biddingPrice, boolean sold) {
+    public Player(Long id, String name, int age, String category, double biddingPrice, boolean sold, Team team) {
         this.id = id;
         this.name = name;
         this.age = age;
         this.category = category;
         this.biddingPrice = biddingPrice;
         this.sold = sold;
+        this.team = team;
     }
 
     public Long getId() {

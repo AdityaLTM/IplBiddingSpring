@@ -1,6 +1,9 @@
 package com.examly.springapp.entity;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -18,15 +21,25 @@ public class Team {
     private double maximumBudget;
 
     @OneToMany(mappedBy = "team",cascade = CascadeType.ALL)
-    private List<Player> players;
+    @JsonIgnore 
+    private List<Player> players=new ArrayList<>();
+
+    public List<Player> getPlayers() {
+        return players;
+    }
+
+    public void setPlayers(List<Player> players) {
+        this.players = players;
+    }
 
     public Team() {
     }
 
-    public Team(Long id, String name, double maximumBudget) {
+    public Team(Long id, String name, double maximumBudget, List<Player> players) {
         this.id = id;
         this.name = name;
         this.maximumBudget = maximumBudget;
+        this.players = players;
     }
 
     public Long getId() {
