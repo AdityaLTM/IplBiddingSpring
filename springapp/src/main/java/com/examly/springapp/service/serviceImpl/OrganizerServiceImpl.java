@@ -50,7 +50,7 @@ public class OrganizerServiceImpl implements OrganizerService {
     @Override
     public void releasePlayerFromTeam(Long playerId) {
         if(playerRepo.existsById(playerId)){
-            
+            playerRepo.deleteById(playerId);
         }
         
     }
