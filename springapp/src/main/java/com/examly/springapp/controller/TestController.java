@@ -19,7 +19,7 @@ public class TestController {
     @GetMapping("api/test/team")
     public List<Team> getList(){
         List <Team>teamList = new ArrayList<>();
-        Team obj = new Team(1234L,"CSK",500000000);
+        Team obj = new Team(1234L,"CSK",500000000,);
         teamList.add(obj);
         return teamList;
 
