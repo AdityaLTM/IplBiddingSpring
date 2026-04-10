@@ -11,3 +11,4 @@
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/TeamController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/TestController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/entity/Player.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/service/serviceImpl/OrganizerServiceImpl.java
