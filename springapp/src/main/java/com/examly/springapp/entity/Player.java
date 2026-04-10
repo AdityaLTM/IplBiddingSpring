@@ -22,6 +22,14 @@ public class Player {
     @JoinColumn(name = "team_id")
     Team team;
 
+    public Team getTeam() {
+        return team;
+    }
+
+    public void setTeam(Team team) {
+        this.team = team;
+    }
+
     public Player() {
     }
 
