@@ -9,7 +9,7 @@ import com.examly.springapp.entity.Player;
 
 @Repository
 public interface PlayerRepo extends JpaRepository<Player,Long> {
-    List<Player> findByTeamTeamId(Long team);
+    List<Player> findByTeamId(Long team);
     List<Player> findBySoldTrue();
     List<Player> findBySoldFalse();
 
