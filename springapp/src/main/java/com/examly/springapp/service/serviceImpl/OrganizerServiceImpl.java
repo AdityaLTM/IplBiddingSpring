@@ -34,7 +34,7 @@ public class OrganizerServiceImpl implements OrganizerService {
 
     @Override
     public List<Player> getPlayerListByTeamId(Long team) {
-        return playerRepo.findByTeamTeamId(team);
+        return playerRepo.findByTeamId(team);
     }
 
     @Override
