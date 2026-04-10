@@ -9,6 +9,6 @@ public interface OrganizerService {
     List<Player> getUnsoldPlayers();
     List<Player> getSoldPlayers();
     boolean assignPlayerToTeam(Long playerId,Long teamId);
-    void releasePlayerFromTeam(Long team);
+    void releasePlayerFromTeam(Long playerId);
     List<Player> getPlayerListByTeamId(Long team);
 }

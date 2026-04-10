@@ -13,4 +13,10 @@ public interface PlayerRepo extends JpaRepository<Player,Long> {
 
     List<Player> findByTeamSoldTrue();
 
+    List<Player> findByTeamSoldFalse();
+
+    List<Player> findBySoldTrue();
+
+    List<Player> findBySoldFalse();
+
 }

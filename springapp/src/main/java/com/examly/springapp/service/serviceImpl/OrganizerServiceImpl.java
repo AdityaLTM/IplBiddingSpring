@@ -39,17 +39,19 @@ public class OrganizerServiceImpl implements OrganizerService {
 
     @Override
     public List<Player> getSoldPlayers() {
-        return playerRepo.findByTeamSoldTrue();
+        return playerRepo.findBySoldTrue();
     }
 
     @Override
     public List<Player> getUnsoldPlayers() {
-        return playerRepo.findByTeamSoldFalse();
+        return playerRepo.findBySoldFalse();  
     }
 
     @Override
-    public void releasePlayerFromTeam(Long team) {
-        // TODO Auto-generated method stub
+    public void releasePlayerFromTeam(Long playerId) {
+        if(playerRepo.existsById(playerId)){
+            
+        }
         
     }
     
