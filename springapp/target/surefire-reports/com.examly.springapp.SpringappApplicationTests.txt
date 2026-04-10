@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: com.examly.springapp.SpringappApplicationTests
 -------------------------------------------------------------------------------
-Tests run: 20, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 7.826 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
-com.examly.springapp.SpringappApplicationTests.backend_day23_testServiceOrganizerFile  Time elapsed: 0.007 s  <<< FAILURE!
+Tests run: 20, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 4.434 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
+com.examly.springapp.SpringappApplicationTests.backend_day23_testServiceOrganizerFile  Time elapsed: 0.004 s  <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.backend_day23_testServiceOrganizerFile(SpringappApplicationTests.java:199)
 
@@ -10,11 +10,11 @@ com.examly.springapp.SpringappApplicationTests.backend_day24_testExceptionFile  
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.backend_day24_testExceptionFile(SpringappApplicationTests.java:210)
 
-com.examly.springapp.SpringappApplicationTests.backend_day25_testcontrollerOrganizerFile  Time elapsed: 0.003 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.backend_day25_testcontrollerOrganizerFile  Time elapsed: 0.002 s  <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.backend_day25_testcontrollerOrganizerFile(SpringappApplicationTests.java:220)
 
-com.examly.springapp.SpringappApplicationTests.backend_day25_getallSoldPlayer  Time elapsed: 0.01 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.backend_day25_getallSoldPlayer  Time elapsed: 0.018 s  <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at com.examly.springapp.SpringappApplicationTests.backend_day25_getallSoldPlayer(SpringappApplicationTests.java:228)
 
