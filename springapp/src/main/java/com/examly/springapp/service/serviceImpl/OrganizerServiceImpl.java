@@ -33,8 +33,8 @@ public class OrganizerServiceImpl implements OrganizerService {
     }
 
     @Override
-    public List<Player> getPlayerListByTeamId(Long team) {
-        return playerRepo.findByTeamId(team);
+    public List<Player> getPlayerListByTeamId(Long teamId) {
+        return playerRepo.findByTeamId(teamId);
     }
 
     @Override
@@ -49,8 +49,11 @@ public class OrganizerServiceImpl implements OrganizerService {
 
     @Override
     public void releasePlayerFromTeam(Long playerId) {
-        if(playerRepo.existsById(playerId)){
-            playerRepo.deleteById(playerId);
+        Player p = playerRepo.findById(playerId).orElse(null);
+        if(p!=null){
+            p.setTeam(null);
+            p.setSold(false);
+            playerRepo.save(p);
         }
         
     }
