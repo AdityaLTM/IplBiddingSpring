@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.examly.springapp.entity.Player;
 import com.examly.springapp.entity.Team;
+import com.examly.springapp.exception.PlayerAlreadyAssignedException;
 import com.examly.springapp.repository.PlayerRepo;
 import com.examly.springapp.repository.TeamRepo;
 import com.examly.springapp.service.OrganizerService;
@@ -25,6 +26,9 @@ public class OrganizerServiceImpl implements OrganizerService {
         Player p = playerRepo.findById(playerId).orElse(null);
         Team t = teamRepo.findById(teamId).orElse(null);
         if(p!=null && t!=null){
+            if(p.isSold()){
+                throw new PlayerAlreadyAssignedException("Player already Assigned");
+            }
             p.setTeam(t);
             playerRepo.save(p);
             return true;
@@ -49,7 +53,7 @@ public class OrganizerServiceImpl implements OrganizerService {
 
     @Override
     public void releasePlayerFromTeam(Long playerId) {
-        Player p = playerRepo.findById(playerId).orElse(null);
+        Player p = playerRepo.findById(playerId).orElseThrow(()-> new RuntimeException("Player does not exists"));
         if(p!=null){
             p.setTeam(null);
             p.setSold(false);

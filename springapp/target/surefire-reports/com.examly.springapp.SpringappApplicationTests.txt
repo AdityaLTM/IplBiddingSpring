@@ -1,16 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: com.examly.springapp.SpringappApplicationTests
 -------------------------------------------------------------------------------
-Tests run: 20, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 4.419 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
-com.examly.springapp.SpringappApplicationTests.backend_day25_testcontrollerOrganizerFile  Time elapsed: 0.003 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
-	at com.examly.springapp.SpringappApplicationTests.backend_day25_testcontrollerOrganizerFile(SpringappApplicationTests.java:220)
-
-com.examly.springapp.SpringappApplicationTests.backend_day25_getallSoldPlayer  Time elapsed: 0.009 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<404>
-	at com.examly.springapp.SpringappApplicationTests.backend_day25_getallSoldPlayer(SpringappApplicationTests.java:228)
-
-com.examly.springapp.SpringappApplicationTests.backend_day26_testEntityUserFile  Time elapsed: 0.003 s  <<< FAILURE!
+Tests run: 20, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 4.748 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
+com.examly.springapp.SpringappApplicationTests.backend_day26_testEntityUserFile  Time elapsed: 0.005 s  <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.backend_day26_testEntityUserFile(SpringappApplicationTests.java:240)
 

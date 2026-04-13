@@ -40,6 +40,10 @@ public class OrganizerController {
         return organizerService.getPlayerListByTeamId(teamId);
     }
 
-    @PutMapping("/release-player")
+    @PutMapping("/release-player/{playerId}")
+    public boolean releasePlayerFromTeam(@PathVariable long playerId){
+        organizerService.releasePlayerFromTeam(playerId);
+        return true;
+    }
 
 }

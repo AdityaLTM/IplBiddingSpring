@@ -5,6 +5,7 @@
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/PlayerController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/service/serviceImpl/PlayerServiceImpl.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/service/TeamService.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/OrganizerController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/exception/ExceedsTeamBudgetException.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/repository/TeamRepo.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/service/OrganizerService.java
