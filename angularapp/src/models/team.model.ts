@@ -1,5 +1,5 @@
 export interface Team{
-    id:number;
-    name:string;
-    maximumBudget:number;
+    id?:number;
+    name?:string;
+    maximumBudget?:number;
 }

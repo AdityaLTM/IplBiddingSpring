@@ -1,6 +1,6 @@
 export interface User{
-    id:number;
-    username:string;
-    password:string;
-    role:string;
+    id?:number;
+    username?:string;
+    password?:string;
+    role?:'ADMIN'|'ORGANIZER';
 }
