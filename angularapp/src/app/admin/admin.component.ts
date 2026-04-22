@@ -34,5 +34,16 @@ getPlayers(){
 createPlayer(){
 
 }
+editPlayer(){
 
+}
+saveEditedPlayer(){
+
+}
+cancleEditPlayer(){
+
+}
+deletePlayer(){
+  
+}
 }
