@@ -8,39 +8,39 @@ import { Team } from 'src/models/team.model';
   styleUrls: ['./admin.component.css']
 })
 export class AdminComponent {
-teams:Team[];
-players:Player[];
+teams:Team[]=[];
+players:Player[]=[];
 getTeams(){
 
 }
-createTeam(){
+createTeam(team:Team){
 
 }
-editTeam(){
+editTeam(team:Team){
 
 }
-saveEditedTeam(){
+saveEditedTeam(team:Team){
 
 }
-cancleEditTeam(){
+cancelEditTeam(){
 
 }
-deleteTeam(){
+deleteTeam(teamId:number){
 
 }
 getPlayers(){
 
 }
-createPlayer(){
+createPlayer(player:Player){
 
 }
-editPlayer(){
+editPlayer(player:Player){
 
 }
-saveEditedPlayer(){
+saveEditedPlayer(player:Player){
 
 }
-cancleEditPlayer(){
+cancelEditPlayer(){
 
 }
 deletePlayer(){
