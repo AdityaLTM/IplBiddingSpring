@@ -1,1 +1,8 @@
-<p>team works!</p>
+<ul *ngFor="let team of teams">
+<li>{{team.name}}
+    {{team.maximumBudget}}
+    <button (click)="editTeam()">Edit</button>
+    <button (click)="deleteTeam()">Delete</button>
+</li>
+</ul>
+
