@@ -1,3 +1,4 @@
+<h3>Team List</h3>
 <ul *ngFor="let team of teams">
 <li>{{team.name}}
     {{team.maximumBudget}}
@@ -5,4 +6,10 @@
     <button (click)="deleteTeam()">Delete</button>
 </li>
 </ul>
+<h3>Create New Team</h3>
+<label>Team Name:</label><br>
+<input type="text"><br>
+<label>Maximum Budget:</label><br>
+<input type="number"><br>
+<button>Create</button>
 
