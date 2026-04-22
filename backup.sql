@@ -42,7 +42,7 @@ CREATE TABLE `player` (
   PRIMARY KEY (`id`),
   KEY `FKdvd6ljes11r44igawmpm1mc5s` (`team_id`),
   CONSTRAINT `FKdvd6ljes11r44igawmpm1mc5s` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -51,7 +51,7 @@ CREATE TABLE `player` (
 
 LOCK TABLES `player` WRITE;
 /*!40000 ALTER TABLE `player` DISABLE KEYS */;
-INSERT INTO `player` VALUES (1,32,10000,'Batsman','Virat','\0',NULL),(2,32,10000,'Batsman','Virat','\0',NULL),(3,32,10000,'Batsman','Virat','\0',NULL),(4,32,10000,'Batsman','Virat','\0',NULL),(5,32,10000,'Batsman','Virat','\0',NULL),(6,32,10000,'Batsman','Virat','\0',NULL),(7,32,10000,'Batsman','Virat','\0',NULL),(8,32,10000,'Batsman','Virat','\0',NULL),(9,32,10000,'Batsman','Virat','\0',NULL),(10,32,10000,'Batsman','Virat','\0',NULL),(11,32,10000,'Batsman','Virat','\0',NULL),(12,32,10000,'Batsman','Virat','\0',NULL),(13,32,10000,'Batsman','Virat','\0',NULL),(14,32,10000,'Batsman','Virat','\0',NULL),(15,32,10000,'Batsman','Virat','\0',NULL),(16,32,10000,'Batsman','Virat','\0',NULL),(17,32,10000,'Batsman','Virat','\0',NULL),(18,32,10000,'Batsman','Virat','\0',NULL),(19,32,10000,'Batsman','Virat','\0',NULL),(20,32,10000,'Batsman','Virat','\0',NULL),(21,32,10000,'Batsman','Virat','\0',NULL),(22,32,10000,'Batsman','Virat','\0',NULL),(23,32,10000,'Batsman','Virat','\0',NULL),(24,32,10000,'Batsman','Virat','\0',NULL);
+INSERT INTO `player` VALUES (1,32,10000,'Batsman','Virat','\0',NULL),(2,32,10000,'Batsman','Virat','\0',NULL),(3,32,10000,'Batsman','Virat','\0',NULL),(4,32,10000,'Batsman','Virat','\0',NULL),(5,32,10000,'Batsman','Virat','\0',NULL),(6,32,10000,'Batsman','Virat','\0',NULL),(7,32,10000,'Batsman','Virat','\0',NULL),(8,32,10000,'Batsman','Virat','\0',NULL),(9,32,10000,'Batsman','Virat','\0',NULL),(10,32,10000,'Batsman','Virat','\0',NULL),(11,32,10000,'Batsman','Virat','\0',NULL),(12,32,10000,'Batsman','Virat','\0',NULL),(13,32,10000,'Batsman','Virat','\0',NULL),(14,32,10000,'Batsman','Virat','\0',NULL),(15,32,10000,'Batsman','Virat','\0',NULL),(16,32,10000,'Batsman','Virat','\0',NULL),(17,32,10000,'Batsman','Virat','\0',NULL),(18,32,10000,'Batsman','Virat','\0',NULL),(19,32,10000,'Batsman','Virat','\0',NULL),(20,32,10000,'Batsman','Virat','\0',NULL),(21,32,10000,'Batsman','Virat','\0',NULL),(22,32,10000,'Batsman','Virat','\0',NULL),(23,32,10000,'Batsman','Virat','\0',NULL),(24,32,10000,'Batsman','Virat','\0',NULL),(25,32,10000,'Batsman','Virat','\0',NULL);
 /*!40000 ALTER TABLE `player` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -67,7 +67,7 @@ CREATE TABLE `team` (
   `maximum_budget` double NOT NULL,
   `name` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -76,7 +76,7 @@ CREATE TABLE `team` (
 
 LOCK TABLES `team` WRITE;
 /*!40000 ALTER TABLE `team` DISABLE KEYS */;
-INSERT INTO `team` VALUES (1,45000,'RCB'),(2,45000,'RCB'),(3,45000,'RCB'),(4,45000,'RCB'),(5,45000,'RCB'),(6,45000,'RCB'),(7,45000,'RCB'),(8,45000,'RCB'),(9,45000,'RCB'),(10,45000,'RCB'),(11,45000,'RCB'),(12,45000,'RCB'),(13,45000,'RCB'),(14,45000,'RCB'),(15,45000,'RCB'),(16,45000,'RCB'),(17,45000,'RCB'),(18,45000,'RCB'),(19,45000,'RCB'),(20,45000,'RCB'),(21,45000,'RCB'),(22,45000,'RCB'),(23,45000,'RCB'),(24,45000,'RCB');
+INSERT INTO `team` VALUES (1,45000,'RCB'),(2,45000,'RCB'),(3,45000,'RCB'),(4,45000,'RCB'),(5,45000,'RCB'),(6,45000,'RCB'),(7,45000,'RCB'),(8,45000,'RCB'),(9,45000,'RCB'),(10,45000,'RCB'),(11,45000,'RCB'),(12,45000,'RCB'),(13,45000,'RCB'),(14,45000,'RCB'),(15,45000,'RCB'),(16,45000,'RCB'),(17,45000,'RCB'),(18,45000,'RCB'),(19,45000,'RCB'),(20,45000,'RCB'),(21,45000,'RCB'),(22,45000,'RCB'),(23,45000,'RCB'),(24,45000,'RCB'),(25,45000,'RCB');
 /*!40000 ALTER TABLE `team` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -114,4 +114,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-04-22  3:54:58
+-- Dump completed on 2026-04-22  3:55:34
