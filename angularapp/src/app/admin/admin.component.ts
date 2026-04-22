@@ -43,7 +43,7 @@ saveEditedPlayer(player:Player){
 cancelEditPlayer(){
 
 }
-deletePlayer(){
+deletePlayer(playerId:number){
   
 }
 }
