@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component } from '@angular/core';      
 import { Player } from 'src/models/player.model';
 import { Team } from 'src/models/team.model';
 
@@ -10,6 +10,7 @@ import { Team } from 'src/models/team.model';
 export class AdminComponent {
 teams:Team[]=[];
 players:Player[]=[];
+
 getTeams(){
 
 }
