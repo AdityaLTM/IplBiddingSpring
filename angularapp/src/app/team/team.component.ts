@@ -7,7 +7,7 @@ import { Team } from 'src/models/team.model';
   styleUrls: ['./team.component.css']
 })
 export class TeamComponent {
-  teams:Team[];
+  teams:Team[]=[];
   newTeam:Team;
   name:String;
   maximumBudget:number;
