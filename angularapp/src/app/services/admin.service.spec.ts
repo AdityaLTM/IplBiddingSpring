@@ -1,16 +1,20 @@
 import { TestBed } from '@angular/core/testing';
-
+import { HttpClientModule } from '@angular/common/http';
 import { AdminService } from './admin.service';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
-describe('AdminService', () => {
+describe('AdminService Test', () => {
   let service: AdminService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      imports: [HttpClientModule, HttpClientTestingModule],
+      providers: [AdminService],
+    });
     service = TestBed.inject(AdminService);
   });
 
-  it('should be created', () => {
+  fit('Frontend_day37_should create the admin service', () => {
     expect(service).toBeTruthy();
   });
 });

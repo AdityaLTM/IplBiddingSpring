@@ -1,15 +1,26 @@
-<h3>Team List</h3>
-<ul *ngFor="let team of teams">
-<li>{{team.name}}
-    {{team.maximumBudget}}
-    <button (click)="editTeam()">Edit</button>
-    <button (click)="deleteTeam()">Delete</button>
-</li>
-</ul>
-<h3>Create New Team</h3>
-<label>Team Name:</label><br>
-<input type="text"><br>
-<label>Maximum Budget:</label><br>
-<input type="number"><br>
-<button>Create</button>
+<div>
+  <h3>Teams</h3>
+  <ul>
+    <li *ngFor="let team of teams">
+      <span *ngIf="editedTeam?.id !== team.id">
+        {{team.name}} | Budget: {{team.maximumBudget}}
+        <button (click)="onEditTeam(team)">Edit</button>
+        <button (click)="onDeleteTeam(team.id!)">Delete</button>
+      </span>
+      <span *ngIf="editedTeam?.id === team.id">
+        <input [(ngModel)]="editedTeam!.name" name="editName">
+        <input [(ngModel)]="editedTeam!.maximumBudget" type="number" name="editBudget">
+        <button (click)="onSaveEditedTeam()">Save</button>
+        <button (click)="onCancelEditTeam()">Cancel</button>
+      </span>
+    </li>
+  </ul>
 
+  <h4>Create Team</h4>
+  <form #teamForm="ngForm" (ngSubmit)="createTeam()">
+    <input name="name" [(ngModel)]="newTeam.name" placeholder="Team Name" required>
+    <input name="maximumBudget" [(ngModel)]="newTeam.maximumBudget" type="number" placeholder="Maximum Budget" required>
+    <span>Status: {{maxBidStatus()}}</span>
+    <button type="submit" [disabled]="teamForm.invalid">Create</button>
+  </form>
+</div>

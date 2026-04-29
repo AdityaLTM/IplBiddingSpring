@@ -1,1 +1,35 @@
-<p>registration works!</p>
+<div>
+  <h2>Register</h2>
+  <form #regForm="ngForm" (ngSubmit)="register()">
+    <div>
+      <label>Username</label>
+      <input id="username" type="text" name="username" [(ngModel)]="username" required #usernameRef="ngModel">
+    </div>
+    <div>
+      <label>Password</label>
+      <input id="password" type="password" name="password" [(ngModel)]="password" required
+        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}"
+        #passwordRef="ngModel">
+    </div>
+    <div>
+      <label>Confirm Password</label>
+      <input id="confirmPassword" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" required #confirmRef="ngModel">
+    </div>
+    <div>
+      <label>Role</label>
+      <select name="role" [(ngModel)]="role">
+        <option value="ADMIN">ADMIN</option>
+        <option value="ORGANIZER">ORGANIZER</option>
+      </select>
+    </div>
+    <label class="error-message">
+      <span *ngIf="!username">Username is required </span>
+      <span *ngIf="!password">Password is required </span>
+      <span *ngIf="password && passwordRef.errors?.['pattern']">Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character </span>
+      <span *ngIf="!confirmPassword">Confirm Password is required </span>
+      <span *ngIf="confirmPassword && confirmPassword !== password">Passwords do not match</span>
+    </label>
+    <button type="submit" [disabled]="regForm.invalid || confirmPassword !== password">Register</button>
+  </form>
+</div>
+

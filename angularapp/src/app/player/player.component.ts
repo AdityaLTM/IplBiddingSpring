@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Player } from 'src/models/player.model';
 
 @Component({
@@ -7,5 +7,43 @@ import { Player } from 'src/models/player.model';
   styleUrls: ['./player.component.css']
 })
 export class PlayerComponent {
-players:Player[]=[];
+  @Input() players: Player[] = [];
+  @Input() editedPlayer: Player | null = null;
+
+  @Output() editPlayerEvent = new EventEmitter<Player>();
+  @Output() saveEditedPlayerEvent = new EventEmitter<Player>();
+  @Output() cancelEditPlayerEvent = new EventEmitter<void>();
+  @Output() deletePlayerEvent = new EventEmitter<number>();
+  @Output() createPlayerEvent = new EventEmitter<Player>();
+
+  newPlayer: Player = { name: '', age: 0, category: '', biddingPrice: 0, sold: false };
+
+  onEditPlayer(player: Player): void {
+    this.editPlayerEvent.emit(player);
+  }
+
+  onSaveEditedPlayer(): void {
+    this.saveEditedPlayerEvent.emit(this.editedPlayer!);
+  }
+
+  onCancelEditPlayer(): void {
+    this.cancelEditPlayerEvent.emit();
+  }
+
+  onDeletePlayer(playerId: number): void {
+    this.deletePlayerEvent.emit(playerId);
+  }
+
+  createPlayer(): void {
+    this.createPlayerEvent.emit({ ...this.newPlayer });
+    this.newPlayer = { name: '', age: 0, category: '', biddingPrice: 0, sold: false };
+  }
+
+  biddingPriceStatus(): string {
+    const price = this.newPlayer.biddingPrice || 0;
+    if (price <= 0) return 'Invalid';
+    if (price < 50) return 'Low';
+    if (price < 200) return 'Medium';
+    return 'High';
+  }
 }

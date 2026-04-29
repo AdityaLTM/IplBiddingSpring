@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Team } from 'src/models/team.model';
 
 @Component({
@@ -7,27 +7,43 @@ import { Team } from 'src/models/team.model';
   styleUrls: ['./team.component.css']
 })
 export class TeamComponent {
-  teams:Team[]=[];
-  newTeam:Team;
-  name:String;
-  maximumBudget:number;
+  @Input() teams: Team[] = [];
+  @Input() editedTeam: Team | null = null;
 
-  onEditTeam(team:Team){
+  @Output() editTeamEvent = new EventEmitter<Team>();
+  @Output() saveEditedTeamEvent = new EventEmitter<Team>();
+  @Output() cancelEditTeamEvent = new EventEmitter<void>();
+  @Output() deleteTeamEvent = new EventEmitter<number>();
+  @Output() createTeamEvent = new EventEmitter<Team>();
 
+  newTeam: Team = { name: '', maximumBudget: 0 };
+
+  onEditTeam(team: Team): void {
+    this.editTeamEvent.emit(team);
   }
-  onSaveEditedTeam(){
 
+  onSaveEditedTeam(): void {
+    this.saveEditedTeamEvent.emit(this.editedTeam!);
   }
-  onCancelEditTeam(){
 
+  onCancelEditTeam(): void {
+    this.cancelEditTeamEvent.emit();
   }
-  onDeleteTeam(teamId:number){
 
+  onDeleteTeam(teamId: number): void {
+    this.deleteTeamEvent.emit(teamId);
   }
-  createTeam(){
 
+  createTeam(): void {
+    this.createTeamEvent.emit({ ...this.newTeam });
+    this.newTeam = { name: '', maximumBudget: 0 };
   }
-  maxBidStatus(){
-    
+
+  maxBidStatus(): string {
+    const budget = this.newTeam.maximumBudget || 0;
+    if (budget <= 0) return 'Invalid';
+    if (budget < 500000) return 'Low';
+    if (budget < 5000000) return 'Medium';
+    return 'High';
   }
 }

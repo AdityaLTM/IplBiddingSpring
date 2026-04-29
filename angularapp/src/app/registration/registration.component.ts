@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-registration',
@@ -6,5 +8,17 @@ import { Component } from '@angular/core';
   styleUrls: ['./registration.component.css']
 })
 export class RegistrationComponent {
+  username = '';
+  password = '';
+  confirmPassword = '';
+  role = 'ADMIN';
 
+  constructor(private authService: AuthService, private router: Router) {}
+
+  register(): void {
+    this.authService.register(this.username, this.password, this.role).subscribe(() => {
+      this.router.navigate(['/login']);
+    });
+  }
 }
+
