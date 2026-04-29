@@ -1,1 +1,33 @@
-<p>login works!</p>
+<div>
+  <h2>Login</h2>
+  <form #loginForm="ngForm" (ngSubmit)="login()">
+    <div>
+      <label for="username">Username</label>
+      <input id="username" type="text" name="username" [(ngModel)]="username" required #usernameRef="ngModel">
+
+      <label for="nameError" class="error-message"
+        *ngIf="usernameRef.invalid && (usernameRef.dirty || usernameRef.touched)">
+        Username is required
+      </label>
+
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" [(ngModel)]="password" required #passwordRef="ngModel">
+
+      <label for="passwordError" class="error-message"
+        *ngIf="passwordRef.invalid && (passwordRef.dirty || passwordRef.touched)">
+        Password is required
+      </label>
+
+    </div>
+    <div>
+      <label for="role">Role</label>
+      <select name="role" [(ngModel)]="role">
+        <option value="ADMIN">ADMIN</option>
+        <option value="ORGANIZER">ORGANIZER</option>
+      </select>
+    </div>
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>

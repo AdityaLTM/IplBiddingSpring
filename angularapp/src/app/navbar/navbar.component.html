@@ -1,1 +1,9 @@
-<p>navbar works!</p>
+<nav>
+  <a routerLink="/">IPL Bidding App</a>
+  <a routerLink="/login" *ngIf="!isLoggedIn">Login</a>
+  <a routerLink="/signup" *ngIf="!isLoggedIn">Register</a>
+  <a routerLink="/admin" *ngIf="isAdmin">Admin</a>
+  <a routerLink="/organizer" *ngIf="isOrganizer">Organizer</a>
+  <a (click)="logout()" *ngIf="isLoggedIn" style="cursor:pointer">Logout</a>
+</nav>
+

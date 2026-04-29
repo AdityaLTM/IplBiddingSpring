@@ -1,1 +1,36 @@
-<p>organizer works!</p>
+<div>
+  <h2>Organizer Panel</h2>
+
+  <h3>Unsold Players</h3>
+  <div>
+    <label>Filter by Category:</label>
+    <select [(ngModel)]="selectedCategory">
+      <option value="">All</option>
+      <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+    </select>
+  </div>
+  <ul>
+    <li *ngFor="let player of filteredPlayers()">
+      {{player.name}} | Age: {{player.age}} | {{player.category}} | Price: {{player.biddingPrice}}
+      <select [(ngModel)]="selectedTeamId[player.id]">
+        <option value="">Select Team</option>
+        <option *ngFor="let team of teams" [value]="team.id">{{team.name}}</option>
+      </select>
+      <button (click)="assignPlayerToTeam(player.id)">Assign</button>
+    </li>
+  </ul>
+
+  <h3>Team List</h3>
+  <ul>
+    <li *ngFor="let team of teams">
+      {{team.name}} | Budget: {{team.maximumBudget}}
+      <button (click)="togglePlayerList(team.id!)">Player List</button>
+      <ul *ngIf="showList[team.id!]">
+        <li *ngFor="let player of players">
+          {{player.name}} | {{player.category}} | {{player.biddingPrice}}
+          <button (click)="releasePlayerFromTeam(player.id)">Release</button>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
