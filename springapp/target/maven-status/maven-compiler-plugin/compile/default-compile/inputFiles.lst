@@ -3,8 +3,8 @@
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/service/PlayerService.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/service/serviceImpl/PlayerServiceImpl.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/configuration/CorsConfig.java
-/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/OrganizerController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/service/serviceImpl/UserServiceImpl.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/OrganizerController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/repository/TeamRepo.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/configuration/SecurityConfig.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/TeamController.java
