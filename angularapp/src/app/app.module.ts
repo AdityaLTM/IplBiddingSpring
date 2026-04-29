@@ -9,6 +9,11 @@ import { ErrorComponent } from './error/error.component';
 import { AdminComponent } from './admin/admin.component';
 import { PlayerComponent } from './player/player.component';
 import { OrganizerComponent } from './organizer/organizer.component';
+import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { LoginComponent } from './login/login.component';
+import { NavbarComponent } from './navbar/navbar.component';
+import { RegistrationComponent } from './registration/registration.component';
 
 @NgModule({
   declarations: [
@@ -18,11 +23,16 @@ import { OrganizerComponent } from './organizer/organizer.component';
     ErrorComponent,
     AdminComponent,
     PlayerComponent,
-    OrganizerComponent
+    OrganizerComponent,
+    LoginComponent,
+    NavbarComponent,
+    RegistrationComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

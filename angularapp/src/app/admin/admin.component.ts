@@ -1,50 +1,77 @@
-import { Component } from '@angular/core';      
-import { Player } from 'src/models/player.model';
+import { Component, OnInit } from '@angular/core';
 import { Team } from 'src/models/team.model';
+import { Player } from 'src/models/player.model';
+import { AdminService } from '../services/admin.service';
 
 @Component({
   selector: 'app-admin',
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css']
 })
-export class AdminComponent {
-teams:Team[]=[];
-players:Player[]=[];
+export class AdminComponent implements OnInit {
+  teams: Team[] = [];
+  players: Player[] = [];
+  editingTeam: Team | null = null;
+  editingPlayer: Player | null = null;
 
-getTeams(){
+  constructor(private adminService: AdminService) {}
 
-}
-createTeam(team:Team){
+  ngOnInit(): void {
+    this.getTeams();
+    this.getPlayers();
+  }
 
-}
-editTeam(team:Team){
+  getTeams(): void {
+    this.adminService.getTeams().subscribe(data => this.teams = data);
+  }
 
-}
-saveEditedTeam(team:Team){
+  getPlayers(): void {
+    this.adminService.getPlayers().subscribe(data => this.players = data);
+  }
 
-}
-cancelEditTeam(){
+  createTeam(team: Team): void {
+    this.adminService.createTeam(team).subscribe(() => this.getTeams());
+  }
 
-}
-deleteTeam(teamId:number){
+  editTeam(team: Team): void {
+    this.editingTeam = { ...team };
+  }
 
-}
-getPlayers(){
+  saveEditedTeam(team: Team): void {
+    this.adminService.updateTeam(team.id!, team).subscribe(() => {
+      this.getTeams();
+      this.editingTeam = null;
+    });
+  }
 
-}
-createPlayer(player:Player){
+  cancelEditTeam(): void {
+    this.editingTeam = null;
+  }
 
-}
-editPlayer(player:Player){
+  deleteTeam(teamId: number): void {
+    this.adminService.deleteTeam(teamId).subscribe(() => this.getTeams());
+  }
 
-}
-saveEditedPlayer(player:Player){
+  createPlayer(player: Player): void {
+    this.adminService.createPlayer(player).subscribe(() => this.getPlayers());
+  }
 
-}
-cancelEditPlayer(){
+  editPlayer(player: Player): void {
+    this.editingPlayer = { ...player };
+  }
 
-}
-deletePlayer(playerId:number){
-  
-}
+  saveEditedPlayer(player: Player): void {
+    this.adminService.updatePlayer(player.id, player).subscribe(() => {
+      this.getPlayers();
+      this.editingPlayer = null;
+    });
+  }
+
+  cancelEditPlayer(): void {
+    this.editingPlayer = null;
+  }
+
+  deletePlayer(playerId: number): void {
+    this.adminService.deletePlayer(playerId).subscribe(() => this.getPlayers());
+  }
 }
