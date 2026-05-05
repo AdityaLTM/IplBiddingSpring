@@ -27,9 +27,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public User loginUser(User user) {
-        return userRepo.findAll().stream()
-            .filter(u -> u.getUsername().equals(user.getUsername()) && u.getPassword().equals(user.getPassword()))
-            .findFirst()
+        return userRepo.findByUsernameAndPassword(user.getUsername(), user.getPassword())
             .orElseThrow(() -> new RuntimeException("Invalid credentials"));
     }
     

@@ -38,12 +38,10 @@ li {
   font-weight: 600;
 }
 
-.btn-edit { background: #1565c0; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 13px; }
-.btn-edit:hover { background: #1976d2; }
-.btn-delete { background: #c62828; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 13px; }
-.btn-delete:hover { background: #d32f2f; }
-.btn-save { background: #2e7d32; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 13px; }
-.btn-cancel { background: #757575; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 13px; }
+.btn-edit,.btn-delete,.btn-save,.btn-cancel { padding: 5px 12px; border-radius: 4px; font-size: 13px; color: #fff; }
+.btn-edit { background: #1565c0; } .btn-edit:hover { background: #1976d2; }
+.btn-delete { background: #c62828; } .btn-delete:hover { background: #d32f2f; }
+.btn-save { background: #2e7d32; } .btn-cancel { background: #757575; }
 
 .edit-inputs { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
 .edit-inputs input { flex: 1; min-width: 80px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
