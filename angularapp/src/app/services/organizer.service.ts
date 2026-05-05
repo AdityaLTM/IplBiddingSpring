@@ -11,7 +11,7 @@ export interface AssignPlayer {
 
 @Injectable({ providedIn: 'root' })
 export class OrganizerService {
-  public baseUrl = 'http://localhost:8080/api';
+  public baseUrl = 'http://10.80.1.4:8080/api';
 
   constructor(private http: HttpClient) {}
 
