@@ -27,8 +27,10 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public User loginUser(User user) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loginUser'");
+        return userRepo.findAll().stream()
+            .filter(u -> u.getUsername().equals(user.getUsername()) && u.getPassword().equals(user.getPassword()))
+            .findFirst()
+            .orElseThrow(() -> new RuntimeException("Invalid credentials"));
     }
     
 }

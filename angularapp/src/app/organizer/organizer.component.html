@@ -1,36 +1,51 @@
-<div>
+<div class="organizer-container">
   <h2>Organizer Panel</h2>
-
-  <h3>Unsold Players</h3>
-  <div>
-    <label>Filter by Category:</label>
-    <select [(ngModel)]="selectedCategory">
-      <option value="">All</option>
-      <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
-    </select>
-  </div>
-  <ul>
-    <li *ngFor="let player of filteredPlayers()">
-      {{player.name}} | Age: {{player.age}} | {{player.category}} | Price: {{player.biddingPrice}}
-      <select [(ngModel)]="selectedTeamId[player.id]">
-        <option value="">Select Team</option>
-        <option *ngFor="let team of teams" [value]="team.id">{{team.name}}</option>
-      </select>
-      <button (click)="assignPlayerToTeam(player.id)">Assign</button>
-    </li>
-  </ul>
-
-  <h3>Team List</h3>
-  <ul>
-    <li *ngFor="let team of teams">
-      {{team.name}} | Budget: {{team.maximumBudget}}
-      <button (click)="togglePlayerList(team.id!)">Player List</button>
-      <ul *ngIf="showList[team.id!]">
-        <li *ngFor="let player of players">
-          {{player.name}} | {{player.category}} | {{player.biddingPrice}}
-          <button (click)="releasePlayerFromTeam(player.id)">Release</button>
+  <div class="panels">
+    <!-- Unsold Players -->
+    <div class="panel">
+      <h3>Unsold Players</h3>
+      <div class="filter-row">
+        <label>Filter by Category:</label>
+        <select [(ngModel)]="selectedCategory">
+          <option value="">All</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+        </select>
+      </div>
+      <ul>
+        <li class="player-item" *ngFor="let player of filteredPlayers()">
+          <div class="player-info">
+            <strong>{{player.name}}</strong> | Age: {{player.age}} | <span class="badge">{{player.category}}</span> | ₹{{player.biddingPrice}}
+          </div>
+          <div class="assign-row">
+            <select [(ngModel)]="selectedTeamId[player.id]">
+              <option value="">Select Team</option>
+              <option *ngFor="let team of teams" [value]="team.id">{{team.name}}</option>
+            </select>
+            <button class="btn-assign" (click)="assignPlayerToTeam(player.id)">Assign</button>
+          </div>
         </li>
+        <li *ngIf="filteredPlayers().length === 0" class="empty-msg">No unsold players found.</li>
       </ul>
-    </li>
-  </ul>
+    </div>
+
+    <!-- Team List -->
+    <div class="panel">
+      <h3>Team List</h3>
+      <div class="team-item" *ngFor="let team of teams">
+        <div class="team-header">
+          <span><strong>{{team.name}}</strong> | Budget: ₹{{team.maximumBudget}}</span>
+          <button class="btn-toggle" (click)="togglePlayerList(team.id!)">
+            {{showList[team.id!] ? 'Hide' : 'Player List'}}
+          </button>
+        </div>
+        <div class="team-players" *ngIf="showList[team.id!]">
+          <div class="team-player-item" *ngFor="let player of teamPlayers[team.id!]">
+            <span><strong>{{player.name}}</strong> | <span class="badge">{{player.category}}</span> | ₹{{player.biddingPrice}}</span>
+            <button class="btn-release" (click)="releasePlayerFromTeam(player.id)">Release</button>
+          </div>
+          <div *ngIf="!teamPlayers[team.id!] || teamPlayers[team.id!].length === 0" class="empty-msg">No players assigned.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

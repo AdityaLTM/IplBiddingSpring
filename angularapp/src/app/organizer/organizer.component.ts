@@ -14,8 +14,9 @@ export class OrganizerComponent implements OnInit {
   players: Player[] = [];
   categories: string[] = ['Batsman', 'Bowler', 'WK', 'Allrounder'];
   selectedCategory = '';
-  selectedTeamId: any = {};
+  selectedTeamId: { [key: number]: any } = {};
   showList: { [key: number]: boolean } = {};
+  teamPlayers: { [key: number]: Player[] } = {};
   assign: AssignPlayer = { playerId: 0, teamId: 0 };
 
   constructor(private organizerService: OrganizerService) {}
@@ -34,7 +35,9 @@ export class OrganizerComponent implements OnInit {
   }
 
   getPlayerListInTeam(teamId: number): void {
-    this.organizerService.getPlayerListInTeam(teamId).subscribe(data => this.players = data);
+    this.organizerService.getPlayerListInTeam(teamId).subscribe(data => {
+      this.teamPlayers[teamId] = data;
+    });
   }
 
   togglePlayerList(teamId: number): void {
@@ -53,7 +56,10 @@ export class OrganizerComponent implements OnInit {
     const teamId = this.selectedTeamId[playerId];
     if (!teamId) return;
     this.organizerService.assignPlayerToTeam({ playerId, teamId }).subscribe({
-      next: () => this.getUnsoldPlayers(),
+      next: () => {
+        this.getUnsoldPlayers();
+        this.teams.forEach(t => { if (t.id && this.showList[t.id]) this.getPlayerListInTeam(t.id); });
+      },
       error: (err) => alert(err.error || 'Exceeds team budget')
     });
   }
@@ -67,4 +73,3 @@ export class OrganizerComponent implements OnInit {
     }
   }
 }
-

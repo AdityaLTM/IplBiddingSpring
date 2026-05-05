@@ -21,8 +21,8 @@ public class OrganizerController {
     OrganizerService organizerService;
 
     @PostMapping("/assign-player")
-    public Boolean addPlayerToTeam(@RequestParam long playerid,@RequestParam long teamId){
-        return organizerService.assignPlayerToTeam(playerid, teamId);
+    public Boolean addPlayerToTeam(@RequestParam long playerId, @RequestParam long teamId) {
+        return organizerService.assignPlayerToTeam(playerId, teamId);
     }
 
     @GetMapping("/unsold-players")

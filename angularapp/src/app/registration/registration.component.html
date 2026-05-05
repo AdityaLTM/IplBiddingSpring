@@ -1,35 +1,41 @@
-<div>
-  <h2>Register</h2>
+<div class="auth-container">
+  <h2>🏏 Register</h2>
   <form #regForm="ngForm" (ngSubmit)="register()">
-    <div>
-      <label>Username</label>
+    <div class="form-group">
+      <label for="username">Username</label>
       <input id="username" type="text" name="username" [(ngModel)]="username" required #usernameRef="ngModel">
+      <label class="error-message" *ngIf="usernameRef.invalid && (usernameRef.dirty || usernameRef.touched)">
+        Username is required
+      </label>
     </div>
-    <div>
-      <label>Password</label>
+    <div class="form-group">
+      <label for="password">Password</label>
       <input id="password" type="password" name="password" [(ngModel)]="password" required
         pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}"
         #passwordRef="ngModel">
+      <label class="error-message" *ngIf="passwordRef.invalid && (passwordRef.dirty || passwordRef.touched)">
+        <span *ngIf="passwordRef.errors?.['required']">Password is required</span>
+        <span *ngIf="passwordRef.errors?.['pattern']">Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character</span>
+      </label>
     </div>
-    <div>
-      <label>Confirm Password</label>
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
       <input id="confirmPassword" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" required #confirmRef="ngModel">
+      <label class="error-message" *ngIf="confirmRef.invalid && (confirmRef.dirty || confirmRef.touched)">
+        Confirm Password is required
+      </label>
+      <label class="error-message" *ngIf="confirmRef.valid && confirmPassword && confirmPassword !== password">
+        Passwords do not match
+      </label>
     </div>
-    <div>
-      <label>Role</label>
-      <select name="role" [(ngModel)]="role">
+    <div class="form-group">
+      <label for="role">Role</label>
+      <select id="role" name="role" [(ngModel)]="role">
         <option value="ADMIN">ADMIN</option>
         <option value="ORGANIZER">ORGANIZER</option>
       </select>
     </div>
-    <label class="error-message">
-      <span *ngIf="!username">Username is required </span>
-      <span *ngIf="!password">Password is required </span>
-      <span *ngIf="password && passwordRef.errors?.['pattern']">Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character </span>
-      <span *ngIf="!confirmPassword">Confirm Password is required </span>
-      <span *ngIf="confirmPassword && confirmPassword !== password">Passwords do not match</span>
-    </label>
-    <button type="submit" [disabled]="regForm.invalid || confirmPassword !== password">Register</button>
+    <button type="submit" class="btn-submit" [disabled]="regForm.invalid || confirmPassword !== password">Register</button>
   </form>
+  <div class="auth-link">Already have an account? <a routerLink="/login">Login</a></div>
 </div>
-

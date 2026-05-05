@@ -1,22 +1,24 @@
-<div>
+<div class="admin-container">
   <h2>Admin Panel</h2>
-  <app-team
-    [teams]="teams"
-    [editedTeam]="editingTeam"
-    (editTeamEvent)="editTeam($event)"
-    (saveEditedTeamEvent)="saveEditedTeam($event)"
-    (cancelEditTeamEvent)="cancelEditTeam()"
-    (deleteTeamEvent)="deleteTeam($event)"
-    (createTeamEvent)="createTeam($event)">
-  </app-team>
+  <div class="panels">
+    <app-team
+      [teams]="teams"
+      [editedTeam]="editingTeam"
+      (editTeamEvent)="editTeam($event)"
+      (saveEditedTeamEvent)="saveEditedTeam($event)"
+      (cancelEditTeamEvent)="cancelEditTeam()"
+      (deleteTeamEvent)="deleteTeam($event)"
+      (createTeamEvent)="createTeam($event)">
+    </app-team>
 
-  <app-player
-    [players]="players"
-    [editedPlayer]="editingPlayer"
-    (editPlayerEvent)="editPlayer($event)"
-    (saveEditedPlayerEvent)="saveEditedPlayer($event)"
-    (cancelEditPlayerEvent)="cancelEditPlayer()"
-    (deletePlayerEvent)="deletePlayer($event)"
-    (createPlayerEvent)="createPlayer($event)">
-  </app-player>
+    <app-player
+      [players]="players"
+      [editedPlayer]="editingPlayer"
+      (editPlayerEvent)="editPlayer($event)"
+      (saveEditedPlayerEvent)="saveEditedPlayer($event)"
+      (cancelEditPlayerEvent)="cancelEditPlayer()"
+      (deletePlayerEvent)="deletePlayer($event)"
+      (createPlayerEvent)="createPlayer($event)">
+    </app-player>
+  </div>
 </div>

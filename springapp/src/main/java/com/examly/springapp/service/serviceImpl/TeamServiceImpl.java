@@ -45,8 +45,10 @@ public class TeamServiceImpl implements TeamService{
 
     @Override
     public Team updateTeam(Long teamId, Team team) {
-
-    return null;
+        Team existing = tRepo.findById(teamId).orElseThrow(() -> new RuntimeException("Team not found"));
+        existing.setName(team.getName());
+        existing.setMaximumBudget(team.getMaximumBudget());
+        return tRepo.save(existing);
     }
 
 }

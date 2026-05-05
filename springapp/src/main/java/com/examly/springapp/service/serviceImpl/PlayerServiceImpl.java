@@ -43,7 +43,13 @@ public class PlayerServiceImpl implements PlayerService {
 
     @Override
     public Player updatePlayer(Long playerId, Player player) {
-        return null;
+        Player existing = pRepo.findById(playerId).orElseThrow(() -> new RuntimeException("Player not found"));
+        existing.setName(player.getName());
+        existing.setAge(player.getAge());
+        existing.setCategory(player.getCategory());
+        existing.setBiddingPrice(player.getBiddingPrice());
+        existing.setSold(player.isSold());
+        return pRepo.save(existing);
     }
 
 }

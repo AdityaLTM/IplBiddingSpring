@@ -1,0 +1,22 @@
+.admin-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.admin-container h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+  border-bottom: 3px solid #1a237e;
+  padding-bottom: 10px;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .panels { grid-template-columns: 1fr; }
+}

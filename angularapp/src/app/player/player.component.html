@@ -1,35 +1,48 @@
-<div>
+<div class="panel">
   <h3>Players</h3>
   <ul>
     <li *ngFor="let player of players">
-      <span *ngIf="editedPlayer?.id !== player.id">
-        {{player.name}} | Age: {{player.age}} | {{player.category}} | Price: {{player.biddingPrice}}
-        <button (click)="onEditPlayer(player)">Edit</button>
-        <button (click)="onDeletePlayer(player.id)">Delete</button>
-      </span>
-      <span *ngIf="editedPlayer?.id === player.id">
-        <input [(ngModel)]="editedPlayer!.name" name="editName">
-        <input [(ngModel)]="editedPlayer!.age" type="number" name="editAge">
-        <input [(ngModel)]="editedPlayer!.category" name="editCategory">
-        <input [(ngModel)]="editedPlayer!.biddingPrice" type="number" name="editPrice">
-        <button (click)="onSaveEditedPlayer()">Save</button>
-        <button (click)="onCancelEditPlayer()">Cancel</button>
-      </span>
+      <ng-container *ngIf="editedPlayer?.id !== player.id; else editMode">
+        <span class="item-info">
+          <strong>{{player.name}}</strong> | Age: {{player.age}} | <span class="badge">{{player.category}}</span> | ₹{{player.biddingPrice}}
+        </span>
+        <button class="btn-edit" (click)="onEditPlayer(player)">Edit</button>
+        <button class="btn-delete" (click)="onDeletePlayer(player.id)">Delete</button>
+      </ng-container>
+      <ng-template #editMode>
+        <div class="edit-inputs">
+          <input [(ngModel)]="editedPlayer!.name" name="editName" placeholder="Name">
+          <input [(ngModel)]="editedPlayer!.age" type="number" name="editAge" placeholder="Age">
+          <input [(ngModel)]="editedPlayer!.category" name="editCategory" placeholder="Category">
+          <input [(ngModel)]="editedPlayer!.biddingPrice" type="number" name="editPrice" placeholder="Price">
+        </div>
+        <button class="btn-save" (click)="onSaveEditedPlayer()">Save</button>
+        <button class="btn-cancel" (click)="onCancelEditPlayer()">Cancel</button>
+      </ng-template>
     </li>
   </ul>
 
-  <h4>Create Player</h4>
-  <form>
-    <input name="name" [(ngModel)]="newPlayer.name" placeholder="Name" required>
-    <input name="age" [(ngModel)]="newPlayer.age" type="number" placeholder="Age" required>
-    <input name="category" [(ngModel)]="newPlayer.category" placeholder="Category" required>
-    <input name="biddingPrice" [(ngModel)]="newPlayer.biddingPrice" type="number" placeholder="Bidding Price" required>
-    <span>Status: {{biddingPriceStatus()}}</span>
-    <button type="button" (click)="createPlayer()">Create</button>
-  </form>
-
-  <div *ngIf="editedPlayer">
-    <h4>Edit Player</h4>
+  <div class="create-form">
+    <h4>Create New Player</h4>
+    <form #playerForm="ngForm" (ngSubmit)="createPlayer()">
+      <div class="form-row">
+        <input name="name" [(ngModel)]="newPlayer.name" placeholder="Name" required>
+        <input name="age" [(ngModel)]="newPlayer.age" type="number" placeholder="Age" required min="1">
+      </div>
+      <div class="form-row">
+        <select name="category" [(ngModel)]="newPlayer.category" required>
+          <option value="">Select Category</option>
+          <option value="Batsman">Batsman</option>
+          <option value="Bowler">Bowler</option>
+          <option value="WK">WK</option>
+          <option value="Allrounder">Allrounder</option>
+        </select>
+        <input name="biddingPrice" [(ngModel)]="newPlayer.biddingPrice" type="number" placeholder="Bidding Price" required min="1">
+      </div>
+      <div style="margin-bottom:10px">
+        Price Status: <span class="status-badge status-{{biddingPriceStatus()}}">{{biddingPriceStatus()}}</span>
+      </div>
+      <button type="submit" class="btn-create" [disabled]="playerForm.invalid">Create</button>
+    </form>
   </div>
 </div>
-

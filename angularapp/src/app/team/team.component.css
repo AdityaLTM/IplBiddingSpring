@@ -1,0 +1,139 @@
+.panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.panel h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: #1a237e;
+  border-bottom: 2px solid #e8eaf6;
+  padding-bottom: 8px;
+}
+
+ul {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+li {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.item-info {
+  flex: 1;
+  font-size: 14px;
+}
+
+.btn-edit {
+  background: #1565c0;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.btn-edit:hover { background: #1976d2; }
+
+.btn-delete {
+  background: #c62828;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.btn-delete:hover { background: #d32f2f; }
+
+.btn-save {
+  background: #2e7d32;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.btn-cancel {
+  background: #757575;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.edit-inputs {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.edit-inputs input {
+  flex: 1;
+  min-width: 100px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.create-form {
+  border-top: 2px solid #e8eaf6;
+  padding-top: 16px;
+}
+
+.create-form h4 {
+  margin-bottom: 12px;
+  color: #333;
+  font-size: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.status-badge {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.status-Low { background: #fff9c4; color: #f57f17; }
+.status-Medium { background: #e3f2fd; color: #1565c0; }
+.status-High { background: #e8f5e9; color: #2e7d32; }
+.status-Invalid { background: #ffebee; color: #c62828; }
+
+.btn-create {
+  background: #1a237e;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-create:hover:not(:disabled) { background: #283593; }
+.btn-create:disabled { background: #9fa8da; cursor: not-allowed; }

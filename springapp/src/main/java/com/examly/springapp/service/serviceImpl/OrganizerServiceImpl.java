@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.examly.springapp.entity.Player;
 import com.examly.springapp.entity.Team;
+import com.examly.springapp.exception.ExceedsTeamBudgetException;
 import com.examly.springapp.exception.PlayerAlreadyAssignedException;
 import com.examly.springapp.repository.PlayerRepo;
 import com.examly.springapp.repository.TeamRepo;
@@ -25,11 +26,17 @@ public class OrganizerServiceImpl implements OrganizerService {
     public boolean assignPlayerToTeam(Long playerId, Long teamId) {
         Player p = playerRepo.findById(playerId).orElse(null);
         Team t = teamRepo.findById(teamId).orElse(null);
-        if(p!=null && t!=null){
-            if(p.isSold()){
+        if (p != null && t != null) {
+            if (p.isSold()) {
                 throw new PlayerAlreadyAssignedException("Player already Assigned");
             }
+            double currentSpend = playerRepo.findByTeamId(teamId).stream()
+                .mapToDouble(Player::getBiddingPrice).sum();
+            if (currentSpend + p.getBiddingPrice() > t.getMaximumBudget()) {
+                throw new ExceedsTeamBudgetException("Exceeds team budget");
+            }
             p.setTeam(t);
+            p.setSold(true);
             playerRepo.save(p);
             return true;
         }
